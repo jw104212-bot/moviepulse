@@ -1,0 +1,393 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MoviePulse V2</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="header">
+
+        <div class="logo">
+            🎬 <span>MoviePulse</span>
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#trending">Trending</a>
+            <a href="#movies">Movies</a>
+            <a href="#ott">OTT</a>
+        </nav>
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search movies..."
+                autocomplete="off"
+            >
+
+            <button type="button" id="searchBtn">
+                🔎
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <span class="hero-tag">
+                🔥 MOVIEPULSE V2
+            </span>
+
+            <h1>
+                Discover Your<br>
+                <span>Next Favourite Movie</span>
+            </h1>
+
+            <p>
+                Explore trending movies, ratings, reviews and the latest
+                entertainment updates in one place.
+            </p>
+
+            <button
+                type="button"
+                class="hero-btn"
+                onclick="scrollToMovies()"
+            >
+                Explore Movies →
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= ADD MOVIE ================= -->
+
+    <section class="section" id="admin">
+
+        <div class="section-title">
+
+            <div>
+
+                <span class="small-title">
+                    ADMIN
+                </span>
+
+                <h2>
+                    ➕ Add Movie
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="add-movie-form">
+
+            <input
+                type="text"
+                id="movieTitle"
+                placeholder="Movie title"
+            >
+
+            <input
+                type="number"
+                id="movieYear"
+                placeholder="Release year"
+            >
+
+            <input
+                type="number"
+                id="movieRating"
+                placeholder="Rating (0-10)"
+                step="0.1"
+                min="0"
+                max="10"
+            >
+
+            <input
+                type="text"
+                id="movieGenre"
+                placeholder="Genre"
+            >
+
+            <input
+                type="text"
+                id="movieLanguage"
+                placeholder="Language"
+            >
+
+            <input
+                type="url"
+                id="moviePoster"
+                placeholder="Poster image URL"
+            >
+
+            <textarea
+                id="movieDescription"
+                placeholder="Movie description"
+            ></textarea>
+
+            <input
+                type="url"
+                id="movieTrailer"
+                placeholder="YouTube trailer URL"
+            >
+
+            <button
+                type="button"
+                class="hero-btn"
+                id="addMovieBtn"
+            >
+                ➕ Add Movie
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= TRENDING ================= -->
+
+    <section class="section" id="trending">
+
+        <div class="section-title">
+
+            <div>
+
+                <span class="small-title">
+                    WHAT'S HOT
+                </span>
+
+                <h2>
+                    🔥 Trending Movies
+                </h2>
+
+            </div>
+
+        </div>
+
+        <div
+            class="movie-grid"
+            id="trendingMovies"
+        >
+            <!-- Movies loaded by JavaScript -->
+        </div>
+
+    </section>
+
+
+    <!-- ================= ALL MOVIES ================= -->
+
+    <section class="section" id="movies">
+
+        <div class="section-title">
+
+            <div>
+
+                <span class="small-title">
+                    EXPLORE
+                </span>
+
+                <h2>
+                    🎬 Popular Movies
+                </h2>
+
+            </div>
+
+        </div>
+
+        <div
+            class="movie-grid"
+            id="movieGrid"
+        >
+            <!-- Movies loaded by JavaScript -->
+        </div>
+
+        <div
+            class="no-results"
+            id="noResults"
+            style="display: none;"
+        >
+            😕 No movies found.
+        </div>
+
+    </section>
+
+
+    <!-- ================= OTT ================= -->
+
+    <section
+        class="ott-section"
+        id="ott"
+    >
+
+        <div class="section-title">
+
+            <div>
+
+                <span class="small-title">
+                    STREAMING
+                </span>
+
+                <h2>
+                    📺 OTT Updates
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="ott-grid">
+
+            <div class="ott-card">
+
+                <div class="ott-icon">
+                    ▶️
+                </div>
+
+                <h3>
+                    Netflix
+                </h3>
+
+                <p>
+                    Latest movies & series
+                </p>
+
+            </div>
+
+
+            <div class="ott-card">
+
+                <div class="ott-icon">
+                    🎞️
+                </div>
+
+                <h3>
+                    Prime Video
+                </h3>
+
+                <p>
+                    New releases & originals
+                </p>
+
+            </div>
+
+
+            <div class="ott-card">
+
+                <div class="ott-icon">
+                    ✨
+                </div>
+
+                <h3>
+                    Disney+
+                </h3>
+
+                <p>
+                    Movies & entertainment
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <div class="footer-logo">
+            🎬 MoviePulse
+        </div>
+
+        <p>
+            Your daily destination for movies, ratings and entertainment.
+        </p>
+
+        <div class="footer-links">
+
+            <a href="#home">
+                Home
+            </a>
+
+            <a href="#trending">
+                Trending
+            </a>
+
+            <a href="#movies">
+                Movies
+            </a>
+
+            <a href="#ott">
+                OTT
+            </a>
+
+        </div>
+
+        <p class="copyright">
+            © 2026 MoviePulse. All rights reserved.
+        </p>
+
+        <p class="copyright">
+            © by Raghul.
+        </p>
+
+    </footer>
+
+
+    <!-- ================= MOVIE DETAILS MODAL ================= -->
+
+    <div
+        class="modal"
+        id="movieModal"
+    >
+
+        <div class="modal-content">
+
+            <button
+                type="button"
+                class="close-btn"
+                id="closeModal"
+            >
+                ✕
+            </button>
+
+            <div id="movieDetails">
+                <!-- Movie details loaded by JavaScript -->
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
+```
